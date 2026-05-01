@@ -1,0 +1,153 @@
+{
+  "info": {
+    "name": "RAP Travel OData V4",
+    "description": "OData V4 test collection for ABAP Cloud RAP Reference Project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      { "key": "username", "value": "{{username}}", "type": "string" },
+      { "key": "password", "value": "{{password}}", "type": "string" }
+    ]
+  },
+  "variable": [],
+  "item": [
+    {
+      "name": "Travel",
+      "item": [
+        {
+          "name": "GET – List Travels",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/sap/opu/odata4/sap/zrap_ui_travel_o4/srvd/sap/zrap_ui_travel_o4/0001/Travel",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ]
+          }
+        },
+        {
+          "name": "GET – Single Travel",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/sap/opu/odata4/sap/zrap_ui_travel_o4/srvd/sap/zrap_ui_travel_o4/0001/Travel({{travel_uuid}})",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ]
+          }
+        },
+        {
+          "name": "POST – Create Travel",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/sap/opu/odata4/sap/zrap_ui_travel_o4/srvd/sap/zrap_ui_travel_o4/0001/Travel",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"CustomerID\": \"000001\",\n  \"BeginDate\": \"2025-03-01\",\n  \"EndDate\": \"2025-03-15\",\n  \"BookingFee\": \"1500.00\",\n  \"CurrencyCode\": \"EUR\",\n  \"Description\": \"Spring trip\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH – Update Travel",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/sap/opu/odata4/sap/zrap_ui_travel_o4/srvd/sap/zrap_ui_travel_o4/0001/Travel({{travel_uuid}})",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "If-Match", "value": "{{etag}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Description\": \"Updated description\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE – Delete Travel",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/sap/opu/odata4/sap/zrap_ui_travel_o4/srvd/sap/zrap_ui_travel_o4/0001/Travel({{travel_uuid}})",
+            "header": [
+              { "key": "If-Match", "value": "{{etag}}" }
+            ]
+          }
+        },
+        {
+          "name": "POST – Approve Travel",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/sap/opu/odata4/sap/zrap_ui_travel_o4/srvd/sap/zrap_ui_travel_o4/0001/Travel({{travel_uuid}})/approveTravel",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" }
+          }
+        },
+        {
+          "name": "POST – Reject Travel",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/sap/opu/odata4/sap/zrap_ui_travel_o4/srvd/sap/zrap_ui_travel_o4/0001/Travel({{travel_uuid}})/rejectTravel",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" }
+          }
+        },
+        {
+          "name": "POST – Copy Travel",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/sap/opu/odata4/sap/zrap_ui_travel_o4/srvd/sap/zrap_ui_travel_o4/0001/Travel({{travel_uuid}})/copyTravel",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Draft",
+      "item": [
+        {
+          "name": "POST – Edit (start draft)",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/sap/opu/odata4/sap/zrap_ui_travel_o4/srvd/sap/zrap_ui_travel_o4/0001/Travel(TravelUUID={{travel_uuid}},IsActiveEntity=true)/Edit",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"PreserveChanges\": true}" }
+          }
+        },
+        {
+          "name": "POST – Activate Draft",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/sap/opu/odata4/sap/zrap_ui_travel_o4/srvd/sap/zrap_ui_travel_o4/0001/Travel(TravelUUID={{travel_uuid}},IsActiveEntity=false)/Activate",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" }
+          }
+        },
+        {
+          "name": "POST – Discard Draft",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/sap/opu/odata4/sap/zrap_ui_travel_o4/srvd/sap/zrap_ui_travel_o4/0001/Travel(TravelUUID={{travel_uuid}},IsActiveEntity=false)/Discard",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" }
+          }
+        }
+      ]
+    }
+  ]
+}

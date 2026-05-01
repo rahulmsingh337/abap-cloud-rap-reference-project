@@ -1,0 +1,20 @@
+# markdownlint configuration
+# https://github.com/DavidAnson/markdownlint
+
+default: true
+
+# Allow longer lines in docs (code blocks, tables)
+MD013:
+  line_length: 160
+  tables: false
+  code_blocks: false
+
+# Allow duplicate headers across different files
+MD024:
+  siblings_only: true
+
+# Allow inline HTML (used in tables)
+MD033: false
+
+# Allow multiple top-level headings in ADRs
+MD041: false

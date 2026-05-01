@@ -1,0 +1,13 @@
+# link-check configuration
+# Usage: npx markdown-link-check docs/**/*.md
+
+{
+  "ignorePatterns": [
+    { "pattern": "^http://localhost" },
+    { "pattern": "^https://YOUR-HOST" }
+  ],
+  "timeout": "10s",
+  "retryOn429": true,
+  "retryCount": 3,
+  "aliveStatusCodes": [200, 206, 301, 302]
+}

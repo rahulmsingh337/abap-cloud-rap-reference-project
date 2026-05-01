@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+    <DATA>
+      <MASTER_LANGUAGE>EN</MASTER_LANGUAGE>
+      <STARTING_FOLDER>/src/</STARTING_FOLDER>
+      <FOLDER_LOGIC>PREFIX</FOLDER_LOGIC>
+      <IGNORE>
+        <item>/.gitignore</item>
+        <item>/LICENSE</item>
+        <item>/README.md</item>
+        <item>/docs/</item>
+        <item>/test/</item>
+        <item>/api/</item>
+        <item>/ci/</item>
+        <item>/assets/</item>
+      </IGNORE>
+    </DATA>
+  </asx:values>
+</asx:abap>

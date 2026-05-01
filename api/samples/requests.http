@@ -1,0 +1,33 @@
+### VS Code REST Client – RAP Travel OData V4
+### Install: REST Client extension by Huachao Mao
+
+@base = https://YOUR-HOST.abap.eu10.hana.ondemand.com
+@service = /sap/opu/odata4/sap/zrap_ui_travel_o4/srvd/sap/zrap_ui_travel_o4/0001
+@auth = Basic {{$dotenv BASIC_AUTH}}
+@uuid = YOUR-TRAVEL-UUID-HERE
+
+### List all Travels
+GET {{base}}{{service}}/Travel
+Authorization: {{auth}}
+Accept: application/json
+
+### Create Travel
+POST {{base}}{{service}}/Travel
+Authorization: {{auth}}
+Content-Type: application/json
+
+{
+  "CustomerID": "000001",
+  "BeginDate": "2025-03-01",
+  "EndDate": "2025-03-15",
+  "BookingFee": "1500.00",
+  "CurrencyCode": "EUR",
+  "Description": "VS Code REST test"
+}
+
+### Approve Travel
+POST {{base}}{{service}}/Travel({{uuid}})/approveTravel
+Authorization: {{auth}}
+Content-Type: application/json
+
+{}

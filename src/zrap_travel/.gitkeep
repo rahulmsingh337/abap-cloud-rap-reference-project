@@ -1,0 +1,3 @@
+# ABAP source objects will be pulled here via abapGit.
+# Folder maps to package ZRAP_TRAVEL.
+# Do not manually create .abap files here — use abapGit pull.

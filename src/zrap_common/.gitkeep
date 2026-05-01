@@ -1,0 +1,2 @@
+# ABAP source objects will be pulled here via abapGit.
+# Folder maps to package ZRAP_COMMON (message class, shared types).
